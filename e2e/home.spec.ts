@@ -61,8 +61,11 @@ test.describe("home page", () => {
     await page.goto("/");
     const ribbon = page.getByText("Second Place ($4000)");
     await ribbon.scrollIntoViewIfNeeded();
-    await ribbon.hover();
-    await expect(page.getByText("Chainlink Hackathon")).toBeVisible();
+    // The card scales with scroll position, so the pointer can miss while it settles.
+    await expect(async () => {
+      await ribbon.hover();
+      await expect(page.getByText("Chainlink Hackathon")).toBeVisible({ timeout: 1_000 });
+    }).toPass();
   });
 
   test("skills and experience timeline render", async ({ page }) => {
