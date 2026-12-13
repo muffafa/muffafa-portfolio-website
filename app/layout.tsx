@@ -25,6 +25,12 @@ export default function RootLayout({
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
         <link rel="manifest" href="/site.webmanifest" />
+        {/* Google AdSense. A plain <script> (not next/script) so the tag is in the server-rendered <head>. */}
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4361361009257047"
+          crossOrigin="anonymous"
+        ></script>
       </head>
       <body className={`${inter.className}`}>
         <ThemeContextProvider>

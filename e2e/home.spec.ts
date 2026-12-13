@@ -1,4 +1,4 @@
-import { test, expect } from "./fixtures";
+import { test, expect, ADSENSE_SRC } from "./fixtures";
 
 test.describe("home page", () => {
   test("renders the intro and every section", async ({ page }) => {
@@ -112,5 +112,37 @@ test.describe("home page", () => {
   test("footer is shown", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByText(`© ${new Date().getFullYear()} Muffafa. All rights reserved.`)).toBeAttached();
+  });
+});
+
+test.describe("Google AdSense", () => {
+  for (const path of ["/", "/ai", "/go/github", "/go/external?url=https%3A%2F%2Fexample.com"]) {
+    test(`script is in the server-rendered <head> of ${path}`, async ({ request }) => {
+      const html = await (await request.get(path)).text();
+      const head = html.slice(html.indexOf("<head>"), html.indexOf("</head>"));
+      const tag = head.match(/<script[^>]*adsbygoogle\.js[^>]*>/)?.[0];
+      expect(tag, "AdSense <script> in <head>").toBeDefined();
+      expect(tag).toContain(`src="${ADSENSE_SRC}"`);
+      expect(tag).toContain('crossorigin="anonymous"');
+      expect(tag).toMatch(/\basync\b/);
+    });
+  }
+
+  test("script is in the live DOM once", async ({ page }) => {
+    await page.goto("/");
+    const script = page.locator(`head script[src="${ADSENSE_SRC}"]`);
+    await expect(script).toHaveCount(1);
+    await expect(script).toHaveAttribute("crossorigin", "anonymous");
+  });
+
+  test.describe("404 page", () => {
+    test.use({ allowedConsoleErrors: [/status of 404/] });
+
+    // For notFound() Next.js streams the layout's <head> tags in its RSC data and
+    // React adds them on hydration, so check the live DOM instead.
+    test("script is added to <head> after hydration", async ({ page }) => {
+      await page.goto("/go/does-not-exist");
+      await expect(page.locator(`head script[src="${ADSENSE_SRC}"]`)).toHaveCount(1);
+    });
   });
 });
