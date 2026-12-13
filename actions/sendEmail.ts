@@ -30,7 +30,7 @@ export const sendEmail = async (formData: FormData) => {
   }
 
   // Rate limiting
-  const ip = headers().get("x-forwarded-for") || "unknown";
+  const ip = (await headers()).get("x-forwarded-for") || "unknown";
   const lastAttempt = rateLimitMap.get(ip);
   const now = Date.now();
 
@@ -64,25 +64,31 @@ export const sendEmail = async (formData: FormData) => {
     };
   }
 
-  let data;
   try {
-    data = await resend.emails.send({
+    // Resend v2+ reports API failures in `error` instead of throwing.
+    const { data, error } = await resend.emails.send({
       from: "Contact Form <onboarding@resend.dev>",
       to: "mm.savar@gmail.com",
       subject: "Message from contact form",
-      reply_to: senderEmail,
+      replyTo: senderEmail,
       react: React.createElement(ContactFormEmail, {
         message: message,
         senderEmail: senderEmail,
       }),
     });
+
+    if (error) {
+      return {
+        error: getErrorMessage(error),
+      };
+    }
+
+    return {
+      data,
+    };
   } catch (error: unknown) {
     return {
       error: getErrorMessage(error),
     };
   }
-
-  return {
-    data,
-  };
 };

@@ -32,6 +32,9 @@ export default function ThemeContextProvider({
     }
   };
 
+  // The server always renders "light"; the saved theme is only read after
+  // hydration so server and client markup match.
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     const localTheme = window.localStorage.getItem("theme") as Theme | null;
 
@@ -46,6 +49,7 @@ export default function ThemeContextProvider({
       document.documentElement.classList.add("dark");
     }
   }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   return (
     <ThemeContext.Provider

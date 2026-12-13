@@ -7,9 +7,8 @@ const nextConfig = {
         hostname: "images.unsplash.com",
       },
     ],
-  },
-  experimental: {
-    serverActions: true,
+    // Next.js 16 only allows quality 75 unless other values are listed here.
+    qualities: [75, 95],
   },
 };
 

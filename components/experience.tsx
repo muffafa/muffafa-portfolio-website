@@ -10,7 +10,7 @@ import "react-vertical-timeline-component/style.min.css";
 import { experiencesData } from "@/lib/data";
 import { useSectionInView } from "@/lib/hooks";
 import { useTheme } from "@/context/theme-context";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 
 export default function Experience() {
   const { ref } = useSectionInView("Experience", 0.3);
@@ -49,11 +49,14 @@ export default function Experience() {
                 background:
                   theme === "light" ? "white" : "rgba(255, 255, 255, 0.15)",
                 fontSize: "1.5rem",
+                // v4 of the timeline shrank the default icon ring; keep the v3 look.
+                boxShadow:
+                  "0 0 0 4px #fff, inset 0 2px 0 rgba(0, 0, 0, 0.08), 0 3px 0 4px rgba(0, 0, 0, 0.05)",
               }}
             >
               <h3 className="font-semibold capitalize">{item.title}</h3>
-              <p className="font-normal !mt-0">{item.location}</p>
-              <p className="!mt-1 !font-normal text-gray-700 dark:text-white/75">
+              <p className="font-normal mt-0!">{item.location}</p>
+              <p className="mt-1! font-normal! text-gray-700 dark:text-white/75">
                 {item.description}
               </p>
             </VerticalTimelineElement>

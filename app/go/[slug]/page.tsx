@@ -3,12 +3,13 @@ import Redirect from "@/components/redirect";
 import { notFound } from "next/navigation";
 
 interface RedirectPageProps {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
-export default function RedirectPage({ params: { slug } }: RedirectPageProps) {
+export default async function RedirectPage({ params }: RedirectPageProps) {
+  const { slug } = await params;
   const destination = redirects[slug];
 
   if (!destination) {
@@ -16,4 +17,4 @@ export default function RedirectPage({ params: { slug } }: RedirectPageProps) {
   }
 
   return <Redirect to={destination} />;
-} 
+}

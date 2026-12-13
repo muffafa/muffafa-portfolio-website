@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import React from "react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import Link from "next/link";
 import { BsArrowRight, BsLinkedin } from "react-icons/bs";
 import { HiDownload } from "react-icons/hi";
@@ -20,12 +20,12 @@ export default function Intro() {
     <section
       ref={ref}
       id="home"
-      className="mb-28 max-w-[65rem] sm:mb-0 scroll-mt-[100rem] w-full"
+      className="mb-28 max-w-260 sm:mb-0 scroll-mt-[100rem] w-full"
     >
       <div className="flex flex-col-reverse lg:flex-row items-center justify-center gap-12 lg:gap-16 px-4">
         <div className="flex flex-col items-center lg:items-start text-center lg:text-left flex-1">
           <motion.h1
-            className="mb-10 mt-4 text-2xl font-medium !leading-[1.5] sm:text-4xl"
+            className="mb-10 mt-4 text-2xl font-medium leading-normal! sm:text-4xl"
             initial={{ opacity: 0, y: 100 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: false }}
@@ -49,7 +49,7 @@ export default function Intro() {
           >
             <SafeLink
               href="https://linktr.ee/muffafa"
-              className="group bg-white text-black px-7 py-3 flex items-center gap-2 rounded-full outline-none focus:scale-110 hover:scale-110 hover:bg-gray-300 active:scale-105 transition"
+              className="group bg-white text-black px-7 py-3 flex items-center gap-2 rounded-full outline-hidden focus:scale-110 hover:scale-110 hover:bg-gray-300 active:scale-105 transition"
               onClick={() => {
                 setActiveSection("Contact");
                 setTimeOfLastClick(Date.now());
@@ -60,7 +60,7 @@ export default function Intro() {
             </SafeLink>
 
             <a
-              className="group bg-white px-7 py-3 flex items-center gap-2 rounded-full outline-none focus:scale-110 hover:scale-110 active:scale-105 transition cursor-pointer borderBlack dark:bg-white/10"
+              className="group bg-white px-7 py-3 flex items-center gap-2 rounded-full outline-hidden focus:scale-110 hover:scale-110 active:scale-105 transition cursor-pointer borderBlack dark:bg-white/10"
               href="/cv_online_muhammed_mustafa_savar.pdf"
             >
               Show CV{" "}
@@ -85,7 +85,7 @@ export default function Intro() {
           </motion.div>
         </div>
 
-        <div className="relative flex-shrink-0">
+        <div className="relative shrink-0">
           <motion.div
             initial={{ opacity: 0, scale: 0 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -102,7 +102,7 @@ export default function Intro() {
               height="400"
               quality="95"
               priority={true}
-              className="h-64 w-64 md:h-80 md:w-80 lg:h-[22rem] lg:w-[22rem] rounded-full object-cover border-[0.35rem] border-white shadow-2xl"
+              className="h-64 w-64 md:h-80 md:w-80 lg:h-88 lg:w-88 rounded-full object-cover border-[0.35rem] border-white shadow-2xl"
             />
           </motion.div>
 

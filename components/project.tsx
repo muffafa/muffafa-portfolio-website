@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { projectsData } from "@/lib/data";
 import Image, { StaticImageData } from "next/image";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform } from "motion/react";
 import { FiExternalLink } from "react-icons/fi";
 import Ribbon from "./ribbon";
 import SafeLink from "./safe-link";
@@ -51,9 +51,9 @@ export default function Project({
     >
       <SafeLink
         href={link}
-        className="cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg"
+        className="cursor-pointer outline-hidden focus-visible:ring-2 focus-visible:ring-blue-500 rounded-lg"
       >
-        <section className="bg-gray-100 max-w-[42rem] border border-black/5 rounded-lg overflow-hidden sm:pr-8 relative sm:h-[30rem] hover:bg-gray-200 transition sm:group-even:pl-8 dark:text-white dark:bg-white/10 dark:hover:bg-white/20">
+        <section className="bg-gray-100 max-w-2xl border border-black/5 rounded-lg overflow-hidden sm:pr-8 relative sm:h-120 hover:bg-gray-200 transition sm:group-even:pl-8 dark:text-white dark:bg-white/10 dark:hover:bg-white/20">
           {ribbon && (
             <Ribbon
               type={ribbon.type}
@@ -63,7 +63,7 @@ export default function Project({
             />
           )}
 
-          <div className="pt-4 pb-7 px-5 sm:pl-10 sm:pr-2 sm:pt-10 sm:max-w-[50%] flex flex-col h-full sm:group-even:ml-[18rem]">
+          <div className="pt-4 pb-7 px-5 sm:pl-10 sm:pr-2 sm:pt-10 sm:max-w-[50%] flex flex-col h-full sm:group-even:ml-72">
             <h3 className="text-2xl font-semibold">
               <span className="flex items-center gap-2 group-hover:text-blue-500 transition-colors">
                 {title}
@@ -76,7 +76,7 @@ export default function Project({
             <ul className="flex flex-wrap mt-4 gap-2 sm:mt-auto">
               {tags.map((tag, index) => (
                 <li
-                  className="bg-black/[0.7] px-3 py-1 text-[0.7rem] uppercase tracking-wider text-white rounded-full dark:text-white/70"
+                  className="bg-black/70 px-3 py-1 text-[0.7rem] uppercase tracking-wider text-white rounded-full dark:text-white/70"
                   key={index}
                 >
                   {tag}
@@ -89,16 +89,16 @@ export default function Project({
             src={imageUrl}
             alt="Project I worked on"
             quality={95}
-            className="absolute hidden sm:block top-16 -right-60 w-[30rem] rounded-t-lg shadow-2xl
+            className="absolute hidden sm:block top-16 -right-60 w-120 rounded-t-lg shadow-2xl
             transition 
             group-hover:scale-[1.04]
             group-hover:-translate-x-3
             group-hover:translate-y-3
             group-hover:-rotate-2x
 
-            group-even:group-hover:translate-x-3
-            group-even:group-hover:translate-y-3
-            group-even:group-hover:rotate-2
+            group-hover:group-even:translate-x-3
+            group-hover:group-even:translate-y-3
+            group-hover:group-even:rotate-2
 
             group-even:right-[initial] group-even:-left-40"
           />

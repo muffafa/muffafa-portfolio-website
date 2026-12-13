@@ -1,16 +1,16 @@
 import { redirect } from 'next/navigation';
 import Redirect from '@/components/redirect';
 
-export default function ExternalRedirectPage({
+export default async function ExternalRedirectPage({
   searchParams,
 }: {
-  searchParams: { url: string };
+  searchParams: Promise<{ url?: string }>;
 }) {
-  const { url } = searchParams;
-  
+  const { url } = await searchParams;
+
   if (!url) {
     redirect('/');
   }
 
   return <Redirect to={url} />;
-} 
+}
