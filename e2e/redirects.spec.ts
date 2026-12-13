@@ -26,14 +26,35 @@ test.describe("redirect pages", () => {
     await page.waitForURL(/^https:\/\/docs\.google\.com\/forms\//, { timeout: REDIRECT_TIMEOUT });
   });
 
-  test("/go/external redirects to the given url", async ({ page }) => {
-    await page.goto(`/go/external?url=${encodeURIComponent("https://example.com/some/page")}`);
-    await expect(page.getByRole("link", { name: "https://example.com/some/page" })).toBeVisible();
-    await page.waitForURL("https://example.com/some/page", { timeout: REDIRECT_TIMEOUT });
+  test("/go/external redirects to a link the site shows", async ({ page }) => {
+    await page.goto(`/go/external?url=${encodeURIComponent("https://github.com/cukurovablock/tyche")}`);
+    await expect(page.getByRole("link", { name: "https://github.com/cukurovablock/tyche" })).toBeVisible();
+    await page.waitForURL("https://github.com/cukurovablock/tyche", { timeout: REDIRECT_TIMEOUT });
   });
 
-  // Navigating to these would run code on this site (XSS) instead of leaving it.
-  const unsafeUrls = [
+  test("/go/external allows every external link on the home page", async ({ page }) => {
+    await page.goto("/");
+    const hrefs = await page
+      .locator('a[href^="http"]')
+      .evaluateAll((links) => links.map((link) => link.getAttribute("href")!));
+    expect(hrefs.length).toBeGreaterThanOrEqual(8);
+
+    for (const href of new Set(hrefs)) {
+      const response = await page.request.get(`/go/external?url=${encodeURIComponent(href)}`, {
+        maxRedirects: 0,
+      });
+      expect(response.status(), `${href} should be allowed (add it to lib/data.ts)`).toBe(200);
+      expect(await response.text()).toContain("Redirecting in");
+    }
+  });
+
+  // Addresses the site does not link to. The javascript:, data: and vbscript:
+  // ones would also run code on this site (XSS) instead of leaving it.
+  const refusedUrls = [
+    "https://example.com/some/page",
+    "https://github.com/muffafa.evil.example",
+    "https://github.com/muffafa/",
+    "//example.com",
     "javascript:window.__xss=1",
     "JaVaScRiPt:window.__xss=1",
     " javascript:window.__xss=1",
@@ -43,7 +64,7 @@ test.describe("redirect pages", () => {
     "/relative/path",
     "not a url",
   ];
-  for (const url of unsafeUrls) {
+  for (const url of refusedUrls) {
     test(`/go/external refuses ${JSON.stringify(url)}`, async ({ page }) => {
       await page.goto(`/go/external?url=${encodeURIComponent(url)}`);
       await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/$/);
@@ -56,7 +77,8 @@ test.describe("redirect pages", () => {
   }
 
   test("/go/external ignores a repeated url parameter", async ({ page }) => {
-    await page.goto("/go/external?url=https%3A%2F%2Fexample.com&url=https%3A%2F%2Fexample.org");
+    const allowed = encodeURIComponent("https://github.com/muffafa");
+    await page.goto(`/go/external?url=${allowed}&url=${allowed}`);
     await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/$/);
   });
 

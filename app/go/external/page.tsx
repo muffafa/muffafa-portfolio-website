@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation';
 import Redirect from '@/components/redirect';
-import { isSafeRedirectUrl } from '@/lib/utils';
+import { isAllowedExternalUrl } from '@/lib/external-links';
 
 export default async function ExternalRedirectPage({
   searchParams,
@@ -9,9 +9,9 @@ export default async function ExternalRedirectPage({
 }) {
   const { url } = await searchParams;
 
-  // Only absolute http(s) links: anything else, such as a javascript: URL,
-  // would run code on this site when the redirect fires.
-  if (!isSafeRedirectUrl(url)) {
+  // Only the external links the site shows (see lib/external-links.ts).
+  // Anything else, from unknown sites to javascript: URLs, goes home.
+  if (!isAllowedExternalUrl(url)) {
     redirect('/');
   }
 

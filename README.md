@@ -11,7 +11,7 @@ The personal portfolio of **Muhammed Mustafa Savar** (muffafa), a full-stack dev
 - Scroll animations with Motion
 - Contact form built on a Server Action, protected by Cloudflare Turnstile and rate limiting; emails are sent with Resend and React Email
 - Short links with a 5-second redirect page: `/go/github`, `/go/linkedin`, `/go/twitter`, `/go/blog`, `/go/youtube`, `/go/cv` and `/ai`
-- External links open in a new tab through `/go/external`, which only accepts `http(s)` URLs
+- External links open in a new tab through `/go/external`, which only redirects to links the site itself shows (see [`lib/external-links.ts`](lib/external-links.ts))
 - Responsive layout, Vercel Analytics and Speed Insights, Google AdSense
 
 ## Tech stack
@@ -73,6 +73,7 @@ components/           page sections and UI components
 context/              active section and theme state
 lib/data.ts           site content: navigation, experience, projects, skills
 lib/redirects.ts      short links served at /go/<name>
+lib/external-links.ts external links /go/external may redirect to
 actions/sendEmail.ts  contact form Server Action
 email/                contact form email template (React Email)
 e2e/                  Playwright tests

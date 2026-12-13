@@ -119,7 +119,7 @@ test.describe("home page", () => {
 });
 
 test.describe("Google AdSense", () => {
-  for (const path of ["/", "/ai", "/go/github", "/go/external?url=https%3A%2F%2Fexample.com"]) {
+  for (const path of ["/", "/ai", "/go/github", "/go/external?url=https%3A%2F%2Fgithub.com%2Fmuffafa"]) {
     test(`script is in the server-rendered <head> of ${path}`, async ({ request }) => {
       const html = await (await request.get(path)).text();
       const head = html.slice(html.indexOf("<head>"), html.indexOf("</head>"));

@@ -34,6 +34,12 @@ export const links = [
   },
 ] as const;
 
+export const socialLinks = {
+  linktree: "https://linktr.ee/muffafa",
+  linkedin: "https://linkedin.com/in/muffafa",
+  github: "https://github.com/muffafa",
+} as const;
+
 export const experiencesData = [
   {
     title: "Entalpi - Full Stack Developer",

@@ -11,6 +11,7 @@ import { useSectionInView } from "@/lib/hooks";
 import { useActiveSectionContext } from "@/context/active-section-context";
 import muffafaPhoto from "@/public/Muhammed-Mustafa-Savar.jpg";
 import SafeLink from "./safe-link";
+import { socialLinks } from "@/lib/data";
 
 export default function Intro() {
   const { ref } = useSectionInView("Home", 0.5);
@@ -48,7 +49,7 @@ export default function Intro() {
             transition={{ duration: 0.6 }}
           >
             <SafeLink
-              href="https://linktr.ee/muffafa"
+              href={socialLinks.linktree}
               className="group bg-white text-black px-7 py-3 flex items-center gap-2 rounded-full outline-hidden focus:scale-110 hover:scale-110 hover:bg-gray-300 active:scale-105 transition"
               onClick={() => {
                 setActiveSection("Contact");
@@ -69,14 +70,14 @@ export default function Intro() {
 
             <div className="flex gap-2">
               <SafeLink
-                href="https://linkedin.com/in/muffafa"
+                href={socialLinks.linkedin}
                 className="bg-white p-4 text-gray-700 hover:text-gray-950 flex items-center gap-2 rounded-full focus:scale-[1.15] hover:scale-[1.15] active:scale-105 transition cursor-pointer borderBlack dark:bg-white/10 dark:text-white/60"
               >
                 <BsLinkedin />
               </SafeLink>
 
               <SafeLink
-                href="https://github.com/muffafa"
+                href={socialLinks.github}
                 className="bg-white p-4 text-gray-700 flex items-center gap-2 text-[1.35rem] rounded-full focus:scale-[1.15] hover:scale-[1.15] hover:text-gray-950 active:scale-105 transition cursor-pointer borderBlack dark:bg-white/10 dark:text-white/60"
               >
                 <FaGithubSquare />
