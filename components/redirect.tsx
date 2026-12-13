@@ -3,7 +3,9 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import Link from "next/link";
 import muffafaLogo from "@/public/muffafa-logo.png";
+import { isSafeRedirectUrl } from "@/lib/utils";
 
 interface RedirectProps {
   to: string;
@@ -13,8 +15,14 @@ interface RedirectProps {
 export default function Redirect({ to, timeout = 5000 }: RedirectProps) {
   const router = useRouter();
   const [counter, setCounter] = useState(5);
+  // Never send the browser anywhere but an http(s) URL or a path on this site.
+  const isSafe = isSafeRedirectUrl(to, { allowRelative: true });
 
   useEffect(() => {
+    if (!isSafe) {
+      return;
+    }
+
     const countInterval = setInterval(() => {
       setCounter((prev) => Math.max(0, prev - 1));
     }, 1000);
@@ -27,7 +35,20 @@ export default function Redirect({ to, timeout = 5000 }: RedirectProps) {
       clearTimeout(redirectTimeout);
       clearInterval(countInterval);
     };
-  }, [to, timeout]);
+  }, [to, timeout, isSafe]);
+
+  if (!isSafe) {
+    return (
+      <div className="min-h-screen w-full flex flex-col items-center justify-center bg-white dark:bg-gray-950 px-4 text-center">
+        <h1 className="text-2xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+          Invalid redirect link
+        </h1>
+        <Link href="/" className="text-blue-500 hover:underline">
+          Go back home
+        </Link>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen w-full flex flex-col items-center justify-center bg-white dark:bg-gray-950 px-4">

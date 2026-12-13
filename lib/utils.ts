@@ -25,6 +25,31 @@ export const getErrorMessage = (error: unknown): string => {
   return message;
 };
 
+/**
+ * Whether the browser can safely be sent to `url`: an http(s) URL or, with
+ * `allowRelative`, a path on this site. Anything else (javascript:, data:, ...)
+ * would run code on this site instead of navigating away from it.
+ * Uses the same URL parser as the browser, so tricks like "JaVaScRiPt:",
+ * leading spaces or tabs inside the scheme are caught too.
+ */
+export function isSafeRedirectUrl(
+  url: unknown,
+  { allowRelative = false } = {}
+): url is string {
+  if (typeof url !== "string" || url === "") {
+    return false;
+  }
+  try {
+    // Relative URLs resolve against the (https) base; absolute URLs ignore it.
+    const parsed = allowRelative
+      ? new URL(url, "https://relative.invalid")
+      : new URL(url);
+    return parsed.protocol === "https:" || parsed.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
 export function getRedirectUrl(url: string): string {
   try {
     const urlObject = new URL(url);

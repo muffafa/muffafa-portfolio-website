@@ -32,6 +32,34 @@ test.describe("redirect pages", () => {
     await page.waitForURL("https://example.com/some/page", { timeout: REDIRECT_TIMEOUT });
   });
 
+  // Navigating to these would run code on this site (XSS) instead of leaving it.
+  const unsafeUrls = [
+    "javascript:window.__xss=1",
+    "JaVaScRiPt:window.__xss=1",
+    " javascript:window.__xss=1",
+    "java\tscript:window.__xss=1",
+    "data:text/html,<script>window.__xss=1</script>",
+    "vbscript:msgbox(1)",
+    "/relative/path",
+    "not a url",
+  ];
+  for (const url of unsafeUrls) {
+    test(`/go/external refuses ${JSON.stringify(url)}`, async ({ page }) => {
+      await page.goto(`/go/external?url=${encodeURIComponent(url)}`);
+      await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/$/);
+      await expect(page.getByRole("heading", { level: 1 })).toContainText("Muhammed Mustafa Savar");
+      // Give a would-be redirect countdown time to fire.
+      await page.waitForTimeout(6_000);
+      expect(await page.evaluate(() => (window as { __xss?: number }).__xss)).toBeUndefined();
+      await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/$/);
+    });
+  }
+
+  test("/go/external ignores a repeated url parameter", async ({ page }) => {
+    await page.goto("/go/external?url=https%3A%2F%2Fexample.com&url=https%3A%2F%2Fexample.org");
+    await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/$/);
+  });
+
   test("/go/external without a url goes home", async ({ page }) => {
     await page.goto("/go/external");
     await expect(page).toHaveURL(/\/$/);
